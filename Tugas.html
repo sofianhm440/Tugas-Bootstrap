@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sofyan | Personal Portfolio</title>
+    <title>My Portfolio</title>
 
     <!-- Bootstrap CSS -->
     <link
@@ -11,208 +11,176 @@
       rel="stylesheet"
     />
 
-    <!-- Bootstrap Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
-
     <style>
-      :root {
-        --purple: #6c5ce7;
-        --dark-purple: #4834d4;
-        --light: #f5f6fa;
-      }
-
-      html {
+      /* GENERAL */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f6fa;
+        color: #333;
         scroll-behavior: smooth;
       }
 
-      body {
-        font-family: Arial, sans-serif;
-        background: var(--light);
-        color: #333;
+      :root {
+        --primary: #6c5ce7;
+        --secondary: #4834d4;
       }
 
       /* NAVBAR */
       .navbar {
-        background: white;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
       }
 
       .navbar-brand {
-        color: var(--purple);
+        color: var(--primary);
         font-weight: bold;
+        font-size: 24px;
+      }
+
+      .navbar-brand:hover {
+        color: var(--secondary);
       }
 
       .nav-link {
-        font-weight: 600;
+        font-weight: bold;
+        color: #333;
       }
 
       .nav-link:hover {
-        color: var(--purple);
+        color: var(--primary);
       }
 
       /* HERO */
       .hero {
-        padding: 110px 0;
-        background: linear-gradient(135deg, #eeeaff, #ffffff);
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        padding: 80px 0;
       }
 
       .hero h1 {
-        font-size: clamp(35px, 5vw, 55px);
+        font-size: clamp(30px, 5vw, 48px);
         font-weight: bold;
+        color: #222;
       }
 
-      .hero h1 span {
-        color: var(--purple);
+      .hero h3 {
+        color: var(--primary);
+        font-size: 20px;
       }
 
-      .hero-img {
-        width: 270px;
-        height: 270px;
+      .hero p {
+        color: #666;
+        max-width: 550px;
+      }
+
+      .hero img {
+        width: 250px;
+        height: 250px;
         object-fit: cover;
-        border-radius: 50%;
-        border: 8px solid white;
-        box-shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
       }
 
       /* BUTTON */
       .btn-purple {
-        background: var(--purple);
+        background-color: var(--primary);
         color: white;
         border: none;
+        padding: 11px 24px;
+        border-radius: 8px;
+        transition: 0.3s;
       }
 
       .btn-purple:hover {
-        background: var(--dark-purple);
+        background-color: var(--secondary);
         color: white;
       }
 
-      /* GENERAL SECTION */
+      /* SECTION */
       .section-padding {
         padding: 80px 0;
       }
 
       .section-title {
+        font-size: 32px;
         font-weight: bold;
-        margin-bottom: 12px;
-      }
-
-      .section-subtitle {
-        color: #777;
+        text-align: center;
         margin-bottom: 40px;
       }
 
       /* BIODATA */
-      .info-card {
+      .biodata-card {
         border: none;
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 12px;
+        padding: 15px;
         height: 100%;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
         transition: 0.3s;
       }
 
-      .info-card:hover {
+      .biodata-card:hover {
         transform: translateY(-5px);
       }
 
-      .info-icon {
-        font-size: 30px;
-        color: var(--purple);
+      .biodata-card h5 {
+        color: var(--primary);
+        font-weight: bold;
       }
 
-      /* SKILLS */
-      .skill-card {
-        background: white;
-        padding: 25px;
-        border-radius: 15px;
-        height: 100%;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      }
-
-      .progress {
-        height: 10px;
-        border-radius: 20px;
-      }
-
-      .progress-bar {
-        background: var(--purple);
-      }
-
-      /* PROJECT */
-      .project-card {
-        border: none;
-        border-radius: 15px;
+      /* PORTFOLIO */
+      .portfolio-table {
+        background-color: white;
+        border-radius: 10px;
         overflow: hidden;
-        height: 100%;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        transition: 0.3s;
       }
 
-      .project-card:hover {
-        transform: translateY(-7px);
+      .portfolio-table thead {
+        background-color: var(--primary);
+        color: white;
       }
 
-      .project-icon {
-        height: 160px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #eeeaff;
-        color: var(--purple);
-        font-size: 65px;
+      .portfolio-table th {
+        background-color: var(--primary);
+        color: white;
+        padding: 16px;
       }
 
-      /* FAQ */
-      .accordion-button:not(.collapsed) {
-        background: #eeeaff;
-        color: var(--purple);
-      }
-
-      /* CONTACT */
-      .contact-box {
-        background: white;
-        padding: 35px;
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      .portfolio-table td {
+        padding: 16px;
+        vertical-align: middle;
       }
 
       /* FOOTER */
       footer {
-        background: #222;
+        background-color: #222;
         color: white;
-        padding: 35px 0;
+        padding: 25px 0;
+        text-align: center;
       }
 
-      footer a {
+      /* MODAL */
+      .modal-header {
+        background-color: var(--primary);
         color: white;
-        margin: 0 10px;
-        font-size: 22px;
       }
 
-      footer a:hover {
-        color: #a29bfe;
+      .modal-header .btn-close {
+        filter: brightness(0) invert(1);
       }
 
-      /* BACK TO TOP */
-      .back-top {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        width: 45px;
-        height: 45px;
-        border-radius: 50%;
-        z-index: 1000;
-      }
-
+      /* RESPONSIVE */
       @media (max-width: 768px) {
         .hero {
           text-align: center;
-          padding: 70px 0;
+          padding: 60px 0;
         }
 
-        .hero-img {
+        .hero p {
+          margin: 0 auto;
+        }
+
+        .hero img {
           width: 200px;
           height: 200px;
           margin-bottom: 30px;
@@ -222,8 +190,8 @@
           padding: 55px 0;
         }
 
-        .contact-box {
-          padding: 22px;
+        .section-title {
+          font-size: 27px;
         }
       }
     </style>
@@ -233,163 +201,129 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
       <div class="container">
-        <a class="navbar-brand fs-4" href="#home">
-          <i class="bi bi-code-slash"></i> Sofyan.
-        </a>
+        <a class="navbar-brand" href="#home">My Portfolio</a>
 
         <button
           class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-target="#menu"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="menu">
+        <div class="collapse navbar-collapse" id="navbarMenu">
           <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
             <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
+              <a class="nav-link" href="#home">Home</a>
             </li>
+
             <li class="nav-item">
-              <a class="nav-link" href="#skills">Skills</a>
+              <a class="nav-link" href="#biodata">Biodata</a>
             </li>
+
             <li class="nav-item">
-              <a class="nav-link" href="#project">Project</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
+              <a class="nav-link" href="#portfolio">Portfolio</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-md-7 order-2 order-md-1">
-            <span class="badge text-bg-primary mb-3">
-              Welcome to My Portfolio
-            </span>
+            <h1>Halo, Ini Adalah Website Saya!</h1>
 
-            <h1>Halo, Saya <span>Sofyan</span></h1>
+            <h3 class="my-3">Selamat Datang di Portfolio Saya</h3>
 
-            <h4 class="text-secondary mt-3">Web Development Enthusiast</h4>
-
-            <p class="text-secondary mt-3">
-              Saya tertarik dengan dunia teknologi, pemrograman, dan
-              pengembangan website. Saya senang mempelajari hal baru dan
-              membangun project digital.
+            <p class="mb-4">
+              Saya adalah seorang yang tertarik dengan dunia teknologi,
+              pemrograman, dan pengembangan website.
             </p>
 
-            <div class="mt-4">
-              <a href="#project" class="btn btn-purple px-4 py-2">
-                Lihat Project
-              </a>
-
-              <button
-                class="btn btn-outline-secondary px-4 py-2 ms-2"
-                data-bs-toggle="modal"
-                data-bs-target="#profileModal"
-              >
-                Tentang Saya
-              </button>
-            </div>
+            <!-- BUTTON MODAL -->
+            <button
+              class="btn btn-purple"
+              data-bs-toggle="modal"
+              data-bs-target="#introModal"
+            >
+              Kenali Lebih Lanjut
+            </button>
           </div>
 
-          <div class="col-md-5 text-center order-1 order-md-2">
+          <div class="col-md-5 text-center order-1 order-md-2 mb-4 mb-md-0">
             <img
-              src="https://placehold.co/300x300"
-              class="hero-img"
-              alt="Foto Sofyan"
+              src="https://placehold.co/250x250"
+              alt="Foto Profil"
+              class="img-fluid"
             />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ALERT -->
-    <div class="container mt-4">
-      <div class="alert alert-info alert-dismissible fade show" role="alert">
-        <i class="bi bi-info-circle-fill"></i>
-        Selamat datang! Terima kasih sudah mengunjungi portfolio saya.
-
-        <button
-          type="button"
-          class="btn-close"
-          data-bs-dismiss="alert"
-        ></button>
-      </div>
-    </div>
-
-    <!-- ABOUT -->
-    <section class="section-padding" id="about">
+    <!-- BIODATA SECTION -->
+    <section id="biodata" class="section-padding">
       <div class="container">
-        <div class="text-center">
-          <h2 class="section-title">About Me</h2>
-          <p class="section-subtitle">Sedikit informasi mengenai diri saya.</p>
-        </div>
+        <h2 class="section-title">Biodata Saya</h2>
 
         <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="card info-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="card biodata-card">
               <div class="card-body">
-                <i class="bi bi-person-circle info-icon"></i>
-                <h5 class="mt-3">Nama Lengkap</h5>
-                <p class="text-secondary">Sofyan</p>
+                <h5>Nama Lengkap</h5>
+                <p>Sofyan</p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <div class="card info-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="card biodata-card">
               <div class="card-body">
-                <i class="bi bi-geo-alt info-icon"></i>
-                <h5 class="mt-3">Tempat Lahir</h5>
-                <p class="text-secondary">Jakarta</p>
+                <h5>Tempat Lahir</h5>
+                <p>Jakarta</p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <div class="card info-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="card biodata-card">
               <div class="card-body">
-                <i class="bi bi-calendar info-icon"></i>
-                <h5 class="mt-3">Tanggal Lahir</h5>
-                <p class="text-secondary">01 Januari 2005</p>
+                <h5>Tanggal Lahir</h5>
+                <p>01 Januari 2005</p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <div class="card info-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="card biodata-card">
               <div class="card-body">
-                <i class="bi bi-mortarboard info-icon"></i>
-                <h5 class="mt-3">Pendidikan</h5>
-                <p class="text-secondary">SMA</p>
+                <h5>Pendidikan</h5>
+                <p>SMA</p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <div class="card info-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="card biodata-card">
               <div class="card-body">
-                <i class="bi bi-envelope info-icon"></i>
-                <h5 class="mt-3">Email</h5>
-                <p class="text-secondary">sofyan@email.com</p>
+                <h5>Email</h5>
+                <p>sofyan@email.com</p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <div class="card info-card">
+          <div class="col-lg-4 col-md-6">
+            <div class="card biodata-card">
               <div class="card-body">
-                <i class="bi bi-laptop info-icon"></i>
-                <h5 class="mt-3">Keahlian</h5>
-                <p class="text-secondary">HTML, CSS, JavaScript</p>
+                <h5>Keahlian</h5>
+                <p>HTML, CSS, JavaScript</p>
               </div>
             </div>
           </div>
@@ -397,314 +331,97 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section-padding bg-white" id="skills">
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="section-padding">
       <div class="container">
-        <div class="text-center">
-          <h2 class="section-title">My Skills</h2>
-          <p class="section-subtitle">Teknologi yang sedang saya pelajari.</p>
-        </div>
+        <h2 class="section-title">My Portfolio</h2>
 
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="skill-card">
-              <h5><i class="bi bi-filetype-html text-danger"></i> HTML</h5>
-              <div class="progress mt-3">
-                <div class="progress-bar" style="width: 85%"></div>
-              </div>
-              <small class="text-secondary">85%</small>
-            </div>
-          </div>
+        <!-- RESPONSIVE TABLE -->
+        <div class="table-responsive shadow-sm rounded">
+          <table class="table table-hover portfolio-table mb-0">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Project</th>
+                <th>Deskripsi</th>
+                <th>Teknologi</th>
+              </tr>
+            </thead>
 
-          <div class="col-md-6">
-            <div class="skill-card">
-              <h5><i class="bi bi-filetype-css text-primary"></i> CSS</h5>
-              <div class="progress mt-3">
-                <div class="progress-bar" style="width: 75%"></div>
-              </div>
-              <small class="text-secondary">75%</small>
-            </div>
-          </div>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Personal Profile Page</td>
+                <td>Halaman website yang menampilkan informasi pribadi.</td>
+                <td>HTML, CSS</td>
+              </tr>
 
-          <div class="col-md-6">
-            <div class="skill-card">
-              <h5><i class="bi bi-filetype-js text-warning"></i> JavaScript</h5>
-              <div class="progress mt-3">
-                <div class="progress-bar" style="width: 60%"></div>
-              </div>
-              <small class="text-secondary">60%</small>
-            </div>
-          </div>
+              <tr>
+                <td>2</td>
+                <td>Dynamic Page Creation</td>
+                <td>Aplikasi untuk membuat halaman web secara dinamis.</td>
+                <td>HTML, CSS</td>
+              </tr>
 
-          <div class="col-md-6">
-            <div class="skill-card">
-              <h5><i class="bi bi-bootstrap text-primary"></i> Bootstrap</h5>
-              <div class="progress mt-3">
-                <div class="progress-bar" style="width: 70%"></div>
-              </div>
-              <small class="text-secondary">70%</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-4">
-          <span class="badge text-bg-primary m-1">HTML</span>
-          <span class="badge text-bg-secondary m-1">CSS</span>
-          <span class="badge text-bg-success m-1">JavaScript</span>
-          <span class="badge text-bg-info m-1">Bootstrap</span>
+              <tr>
+                <td>3</td>
+                <td>Frontend Product Management</td>
+                <td>Aplikasi untuk mengelola produk di sisi frontend.</td>
+                <td>HTML, CSS, JavaScript</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- PROJECT -->
-    <section class="section-padding" id="project">
-      <div class="container">
-        <div class="text-center">
-          <h2 class="section-title">My Projects</h2>
-          <p class="section-subtitle">
-            Beberapa project yang pernah saya kerjakan.
-          </p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="card project-card">
-              <div class="project-icon">
-                <i class="bi bi-person-vcard"></i>
-              </div>
-
-              <div class="card-body">
-                <h5>Personal Profile Page</h5>
-                <p class="text-secondary">Menampilkan informasi pribadi.</p>
-
-                <span class="badge text-bg-primary">HTML</span>
-                <span class="badge text-bg-secondary">CSS</span>
-
-                <button
-                  class="btn btn-purple w-100 mt-3"
-                  data-bs-toggle="modal"
-                  data-bs-target="#projectOne"
-                >
-                  Detail Project
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="card project-card">
-              <div class="project-icon">
-                <i class="bi bi-window-stack"></i>
-              </div>
-
-              <div class="card-body">
-                <h5>Dynamic Page Creation</h5>
-                <p class="text-secondary">
-                  Membuat halaman website secara dinamis.
-                </p>
-
-                <span class="badge text-bg-primary">HTML</span>
-                <span class="badge text-bg-secondary">CSS</span>
-
-                <button
-                  class="btn btn-purple w-100 mt-3"
-                  data-bs-toggle="modal"
-                  data-bs-target="#projectTwo"
-                >
-                  Detail Project
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="card project-card">
-              <div class="project-icon">
-                <i class="bi bi-box-seam"></i>
-              </div>
-
-              <div class="card-body">
-                <h5>Frontend Product Management</h5>
-                <p class="text-secondary">Aplikasi untuk mengelola produk.</p>
-
-                <span class="badge text-bg-primary">HTML</span>
-                <span class="badge text-bg-secondary">CSS</span>
-                <span class="badge text-bg-warning">JavaScript</span>
-
-                <button
-                  class="btn btn-purple w-100 mt-3"
-                  data-bs-toggle="modal"
-                  data-bs-target="#projectThree"
-                >
-                  Detail Project
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ ACCORDION -->
-    <section class="section-padding bg-white">
-      <div class="container">
-        <div class="text-center">
-          <h2 class="section-title">Frequently Asked Questions</h2>
-          <p class="section-subtitle">Pertanyaan seputar portfolio saya.</p>
-        </div>
-
-        <div class="accordion" id="faqAccordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button
-                class="accordion-button"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#faqOne"
-              >
-                Apa yang sedang saya pelajari?
-              </button>
-            </h2>
-
-            <div
-              id="faqOne"
-              class="accordion-collapse collapse show"
-              data-bs-parent="#faqAccordion"
-            >
-              <div class="accordion-body">
-                Saya sedang mempelajari HTML, CSS, JavaScript, Bootstrap, dan
-                pengembangan website.
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#faqTwo"
-              >
-                Apa tujuan membuat portfolio?
-              </button>
-            </h2>
-
-            <div
-              id="faqTwo"
-              class="accordion-collapse collapse"
-              data-bs-parent="#faqAccordion"
-            >
-              <div class="accordion-body">
-                Untuk menampilkan kemampuan, pengalaman belajar, dan project
-                yang telah saya kerjakan.
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#faqThree"
-              >
-                Teknologi apa yang digunakan?
-              </button>
-            </h2>
-
-            <div
-              id="faqThree"
-              class="accordion-collapse collapse"
-              data-bs-parent="#faqAccordion"
-            >
-              <div class="accordion-body">
-                Website ini menggunakan HTML, CSS, Bootstrap 5, dan Bootstrap
-                Icons.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section-padding" id="contact">
-      <div class="container">
-        <div class="text-center">
-          <h2 class="section-title">Contact Me</h2>
-          <p class="section-subtitle">
-            Silakan hubungi saya melalui form berikut.
-          </p>
-        </div>
-
-        <div class="row justify-content-center">
-          <div class="col-lg-7">
-            <div class="contact-box">
-              <form onsubmit="sendMessage(event)">
-                <div class="mb-3">
-                  <label class="form-label">Nama Lengkap</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    placeholder="Masukkan nama Anda"
-                    required
-                  />
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">Email</label>
-                  <input
-                    type="email"
-                    class="form-control"
-                    placeholder="Masukkan email Anda"
-                    required
-                  />
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label">Pesan</label>
-                  <textarea
-                    class="form-control"
-                    rows="4"
-                    placeholder="Tulis pesan Anda..."
-                    required
-                  ></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-purple w-100">
-                  <i class="bi bi-send"></i> Kirim Pesan
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROFILE MODAL -->
-    <div class="modal fade" id="profileModal" tabindex="-1">
+    <!-- POPUP MODAL -->
+    <div
+      class="modal fade"
+      id="introModal"
+      tabindex="-1"
+      aria-labelledby="introModalLabel"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title">Tentang Saya</h5>
+          <div class="modal-header">
+            <h5 class="modal-title" id="introModalLabel">Tentang Saya</h5>
+
             <button
               type="button"
-              class="btn-close btn-close-white"
+              class="btn-close"
               data-bs-dismiss="modal"
+              aria-label="Close"
             ></button>
           </div>
 
           <div class="modal-body">
-            Halo! Saya Sofyan, seseorang yang memiliki ketertarikan dalam bidang
-            teknologi dan pengembangan website. Saat ini saya terus
-            mengembangkan kemampuan programming melalui berbagai latihan dan
-            project.
+            <h5 class="text-primary mb-3">Halo, Saya Sofyan!</h5>
+
+            <p>
+              Terima kasih telah mengunjungi website portfolio saya. Saya
+              memiliki ketertarikan dalam bidang teknologi, khususnya
+              pengembangan website.
+            </p>
+
+            <p>
+              Saya terus belajar dan mengembangkan kemampuan dalam HTML, CSS,
+              JavaScript, dan teknologi web lainnya.
+            </p>
+
+            <p class="mb-0">
+              Senang bisa berbagi perjalanan belajar dan project yang telah saya
+              kerjakan melalui website ini.
+            </p>
           </div>
 
           <div class="modal-footer">
-            <button class="btn btn-secondary" data-bs-dismiss="modal">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
               Tutup
             </button>
           </div>
@@ -712,100 +429,14 @@
       </div>
     </div>
 
-    <!-- PROJECT MODALS -->
-    <div class="modal fade" id="projectOne" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title">Personal Profile Page</h5>
-            <button
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
-          </div>
-          <div class="modal-body">
-            Project website yang berisi informasi pribadi, biodata, dan
-            portfolio menggunakan HTML dan CSS.
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal fade" id="projectTwo" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title">Dynamic Page Creation</h5>
-            <button
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
-          </div>
-          <div class="modal-body">
-            Project untuk membuat halaman website dengan tampilan dan konten
-            yang dapat berubah secara dinamis.
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal fade" id="projectThree" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title">Frontend Product Management</h5>
-            <button
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
-          </div>
-          <div class="modal-body">
-            Project frontend untuk menampilkan dan mengelola data produk
-            menggunakan HTML, CSS, dan JavaScript.
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- BACK TO TOP -->
-    <a
-      href="#home"
-      class="btn btn-purple back-top"
-      aria-label="Kembali ke atas"
-    >
-      <i class="bi bi-arrow-up"></i>
-    </a>
-
     <!-- FOOTER -->
     <footer>
-      <div class="container text-center">
-        <h4 class="fw-bold">Sofyan.</h4>
-
-        <p class="text-white-50">Thank you for visiting my portfolio.</p>
-
-        <div class="mb-3">
-          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
-          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        </div>
-
-        <hr />
-
-        <small> &copy; 2026 Sofyan. All Rights Reserved. </small>
+      <div class="container">
+        <p class="mb-0">&copy; 2026 My Portfolio. All Rights Reserved.</p>
       </div>
     </footer>
 
-    <!-- BOOTSTRAP JS -->
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-      function sendMessage(event) {
-        event.preventDefault();
-
-        alert("Terima kasih! Pesan Anda berhasil disiapkan.");
-
-        event.target.reset();
-      }
-    </script>
   </body>
 </html>
